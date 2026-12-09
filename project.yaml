@@ -1,9 +1,6 @@
 # .project metadata for Karmada
 # Documentation: https://github.com/cncf/automation/tree/main/utilities/dot-project
 
-# TODO: Set identity_type under legal (has_dco, has_cla)
-# TODO: Add package_managers if distributed via registries
-
 schema_version: "1.0.0"
 slug: "karmada"
 name: "Karmada"
@@ -30,10 +27,23 @@ artwork: "https://github.com/cncf/artwork/tree/main/projects/karmada"
 adopters:
   path: "https://github.com/karmada-io/karmada/blob/master/ADOPTERS.md"
 
-
-# TODO: Add package manager identifiers if your project is distributed via registries
-# package_managers:
-#   docker: "karmada-io/karmada"
+package_managers:
+  docker:
+    - "karmada/karmada-controller-manager"
+    - "karmada/karmada-scheduler"
+    - "karmada/karmada-descheduler"
+    - "karmada/karmada-webhook"
+    - "karmada/karmada-agent"
+    - "karmada/karmada-scheduler-estimator"
+    - "karmada/karmada-aggregated-apiserver"
+    - "karmada/karmada-search"
+    - "karmada/karmada-operator"
+    - "karmada/karmada-metrics-adapter"
+  helm: "oci://docker.io/karmada/karmada"
+  krew: "karmada"
+  go:
+    - "github.com/karmada-io/karmada"
+    - "github.com/karmada-io/api"
 
 social:
   twitter: "https://x.com/karmada_io"
